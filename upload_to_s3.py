@@ -1,6 +1,6 @@
 import os
 import boto3
-from datetime import datetime
+from datetime import datetime, timezone
 
 BUCKET_NAME = "afza-documents-bucket"
 UPLOAD_FOLDER = "upload_files"
@@ -23,7 +23,9 @@ for filename in os.listdir(UPLOAD_FOLDER):
         ExtraArgs={
             "Metadata": {
                 "owner": "Afza",
-                "updatedat": datetime.utcnow().isoformat(),
+                "updatedat": datetime.now(
+                    timezone.utc
+                ).isoformat(),
                 "version": "1",
                 "source": "local-machine"
             }
